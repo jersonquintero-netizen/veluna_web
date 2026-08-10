@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velario — Velas artesanales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#221019;
+    --bg-card:#2E1723;
+    --bg-card-2:#3A1E2C;
+    --honey:#DFA83D;
+    --honey-dim:#B98A34;
+    --sage:#86997A;
+    --text:#F5EBDD;
+    --text-muted:#AD9686;
+    --line:rgba(245,235,221,0.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 24px 72px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .flame-wrap{
+    width:14px; height:34px; margin:0 auto 28px;
+    position:relative;
+  }
+  .flame{
+    position:absolute; bottom:0; left:50%;
+    width:12px; height:26px;
+    background:linear-gradient(180deg, var(--honey) 0%, #E8622B 70%, #7A2E12 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin:bottom center;
+    transform:translateX(-50%) rotate(0deg);
+    animation:flicker 2.6s ease-in-out infinite;
+    filter:blur(0.2px);
+  }
+  .wick{
+    position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    width:2px; height:8px; background:#4A3226;
+  }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) rotate(-2deg) scaleY(1); }
+    25%{ transform:translateX(-50%) rotate(2deg) scaleY(1.05); }
+    50%{ transform:translateX(-50%) rotate(-1deg) scaleY(0.95); }
+    75%{ transform:translateX(-50%) rotate(3deg) scaleY(1.02); }
+  }
+  .eyebrow{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:16px; color:var(--honey); letter-spacing:0.02em; margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(36px, 6vw, 58px); font-weight:500; line-height:1.08;
+    margin:0 0 20px;
+  }
+  .hero p{
+    color:var(--text-muted); font-size:17px; max-width:480px; margin:0 auto;
+  }
+
+  /* ---------- WAX DRIP DIVIDER ---------- */
+  .drip-divider{ width:100%; height:28px; display:block; }
+  .drip-divider path{ fill:var(--bg-card); }
+
+  /* ---------- SECTION ---------- */
+  section{ padding:64px 0; }
+  .section-head{ text-align:center; margin-bottom:40px; }
+  .section-head .eyebrow{ display:block; }
+  .section-head h2{ font-size:30px; font-weight:500; margin:0; }
+
+  /* ---------- MOLDS GALLERY ---------- */
+  .molds{
+    background:var(--bg-card);
+    padding-top:8px;
+  }
+  .mold-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+  }
+  .mold-card{
+    background:var(--bg-card-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 16px 18px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .mold-card:hover{ border-color:var(--honey-dim); transform:translateY(-2px); }
+  .mold-card.active{ border-color:var(--honey); }
+  .mold-card svg{ display:block; margin:0 auto 12px; }
+  .mold-card .name{ font-size:14px; font-weight:500; }
+  .mold-card .price{ font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+  /* ---------- CONFIGURATOR ---------- */
+  .configurator{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:48px; align-items:center;
+  }
+  .preview-stage{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:40px 20px;
+    display:flex; align-items:center; justify-content:center;
+    min-height:320px;
+  }
+  .controls label.group-label{
+    display:block; font-size:13px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--text-muted); margin:0 0 10px;
+  }
+  .control-block{ margin-bottom:26px; }
+  .swatches{ display:flex; gap:10px; flex-wrap:wrap; }
+  .swatch{
+    width:34px; height:34px; border-radius:50%;
+    border:2px solid transparent; cursor:pointer; position:relative;
+  }
+  .swatch.selected{ border-color:var(--text); }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{
+    border:1px solid var(--line); background:var(--bg-card-2);
+    color:var(--text); font-family:'Work Sans', sans-serif; font-size:13px;
+    padding:9px 14px; border-radius:100px; cursor:pointer;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .chip.selected{ border-color:var(--sage); background:rgba(134,153,122,0.18); }
+  .sizes{ display:flex; gap:10px; }
+  .size-btn{
+    flex:1; border:1px solid var(--line); background:var(--bg-card-2);
+    color:var(--text); padding:12px 8px; border-radius:10px; cursor:pointer;
+    font-family:'Work Sans', sans-serif; font-size:13px; text-align:center;
+  }
+  .size-btn.selected{ border-color:var(--honey); background:rgba(223,168,61,0.14); }
+  .size-btn .g{ display:block; color:var(--text-muted); font-size:11px; margin-top:2px; }
+
+  .price-bar{
+    margin-top:8px; padding-top:22px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .price-bar .label{ font-size:13px; color:var(--text-muted); }
+  .price-bar .amount{ font-family:'Fraunces', serif; font-size:32px; font-weight:500; color:var(--honey); }
+  .cta-btn{
+    display:block; width:100%; margin-top:18px;
+    background:var(--honey); color:#2A1608; border:none;
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:15px;
+    padding:15px; border-radius:10px; cursor:pointer; text-align:center;
+    text-decoration:none;
+  }
+  .cta-btn:hover{ background:#EBB750; }
+
+  /* ---------- SUMMARY LINE ---------- */
+  .summary-line{ font-size:14px; color:var(--text-muted); margin-top:14px; }
+  .summary-line b{ color:var(--text); font-weight:500; }
+
+  footer{
+    padding:40px 24px 56px; text-align:center; color:var(--text-muted); font-size:13px;
+  }
+
+  @media (max-width:680px){
+    .mold-grid{ grid-template-columns:repeat(2, 1fr); }
+    .configurator{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="flame-wrap"><div class="flame"></div><div class="wick"></div></div>
+  <p class="eyebrow">Hechas a mano, una a la vez</p>
+  <h1>Tu vela,<br>a tu manera</h1>
+  <p>Elige el molde, el color y el aroma. Nosotros la hacemos y te la llevamos.</p>
+</div>
+
+<svg class="drip-divider" viewBox="0 0 1000 28" preserveAspectRatio="none">
+  <path d="M0,0 L1000,0 L1000,10 C950,10 940,26 900,26 C860,26 855,12 815,12 C775,12 770,24 730,24 C690,24 685,8 645,8 C605,8 600,22 560,22 C520,22 515,10 475,10 C435,10 430,25 390,25 C350,25 345,9 305,9 C265,9 260,23 220,23 C180,23 175,11 135,11 C95,11 90,20 50,20 C25,20 15,14 0,14 Z"/>
+</svg>
+
+<section class="molds">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow serif">Moldes</span>
+      <h2>Cada forma cuenta algo distinto</h2>
+    </div>
+    <div class="mold-grid" id="moldGrid">
+      <div class="mold-card active" data-mold="jarra" data-base="28000">
+        <svg width="70" height="80" viewBox="0 0 70 80"><rect x="14" y="18" width="42" height="56" rx="6" fill="#DFA83D" class="mold-fill"/><rect x="10" y="10" width="50" height="12" rx="4" fill="#4A3226"/><line x1="35" y1="10" x2="35" y2="2" stroke="#4A3226" stroke-width="2"/></svg>
+        <div class="name">Frasco clásico</div>
+        <div class="price">Desde $28.000</div>
+      </div>
+      <div class="mold-card" data-mold="pilar" data-base="24000">
+        <svg width="70" height="80" viewBox="0 0 70 80"><rect x="22" y="14" width="26" height="60" rx="3" fill="#DFA83D" class="mold-fill"/><line x1="35" y1="14" x2="35" y2="4" stroke="#4A3226" stroke-width="2"/></svg>
+        <div class="name">Pilar recto</div>
+        <div class="price">Desde $24.000</div>
+      </div>
+      <div class="mold-card" data-mold="corazon" data-base="26000">
+        <svg width="70" height="80" viewBox="0 0 70 80"><path d="M35 30 C22 12, 4 20, 8 38 C12 56, 35 70, 35 70 C35 70, 58 56, 62 38 C66 20, 48 12, 35 30 Z" fill="#DFA83D" class="mold-fill"/><line x1="35" y1="20" x2="35" y2="10" stroke="#4A3226" stroke-width="2"/></svg>
+        <div class="name">Corazón</div>
+        <div class="price">Desde $26.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="configurator-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow serif">Personaliza</span>
+      <h2>Arma tu combinación</h2>
+    </div>
+    <div class="configurator">
+      <div class="preview-stage">
+        <svg id="previewSvg" width="140" height="180" viewBox="0 0 140 180">
+          <g id="previewShape"></g>
+          <g transform="translate(70,26)">
+            <rect x="-1.5" y="0" width="3" height="14" fill="#4A3226"/>
+            <path d="M0 -22 C6 -14, 4 -6, 0 0 C-4 -6, -6 -14, 0 -22 Z" fill="#E8622B">
+              <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+                values="M0 -22 C6 -14, 4 -6, 0 0 C-4 -6, -6 -14, 0 -22 Z;
+                        M2 -20 C7 -13, 3 -5, 0 0 C-5 -6, -5 -13, -1 -20 Z;
+                        M0 -22 C6 -14, 4 -6, 0 0 C-4 -6, -6 -14, 0 -22 Z"/>
+            </path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-block">
+          <label class="group-label">Color de cera</label>
+          <div class="swatches" id="colorSwatches">
+            <div class="swatch selected" style="background:#DFA83D" data-color="#DFA83D" data-name="Miel"></div>
+            <div class="swatch" style="background:#86997A" data-color="#86997A" data-name="Salvia"></div>
+            <div class="swatch" style="background:#B65C4A" data-color="#B65C4A" data-name="Terracota"></div>
+            <div class="swatch" style="background:#5C4A78" data-color="#5C4A78" data-name="Ciruela"></div>
+            <div class="swatch" style="background:#E8E0D0" data-color="#E8E0D0" data-name="Natural"></div>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="group-label">Aroma</label>
+          <div class="chips" id="scentChips">
+            <div class="chip selected" data-scent="Vainilla" data-extra="0">Vainilla</div>
+            <div class="chip" data-scent="Lavanda" data-extra="0">Lavanda</div>
+            <div class="chip" data-scent="Café" data-extra="0">Café</div>
+            <div class="chip" data-scent="Sándalo" data-extra="3000">Sándalo +$3.000</div>
+            <div class="chip" data-scent="Cítricos" data-extra="0">Cítricos</div>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="group-label">Tamaño</label>
+          <div class="sizes" id="sizeButtons">
+            <div class="size-btn selected" data-mult="1" data-label="Pequeña">Pequeña<span class="g">150 g</span></div>
+            <div class="size-btn" data-mult="1.4" data-label="Mediana">Mediana<span class="g">280 g</span></div>
+            <div class="size-btn" data-mult="1.9" data-label="Grande">Grande<span class="g">420 g</span></div>
+          </div>
+        </div>
+
+        <div class="price-bar">
+          <span class="label">Precio estimado</span>
+          <span class="amount" id="priceOut">$28.000</span>
+        </div>
+        <p class="summary-line" id="summaryLine">Frasco clásico · Miel · Vainilla · Pequeña</p>
+        <a class="cta-btn" id="waBtn" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Velario · Velas hechas a mano en Colombia · Vista previa de página, precios de ejemplo
+</footer>
+
+<script>
+  const state = { mold:'Frasco clásico', base:28000, color:'#DFA83D', colorName:'Miel', scent:'Vainilla', extra:0, mult:1, sizeLabel:'Pequeña' };
+
+  function fmt(n){ return '$' + Math.round(n).toLocaleString('es-CO'); }
+
+  function updatePreview(){
+    const shape = document.getElementById('previewShape');
+    let svgInner = '';
+    if(state.mold === 'Frasco clásico'){
+      svgInner = '<rect x="46" y="60" width="48" height="80" rx="6" fill="'+state.color+'"/><rect x="40" y="46" width="60" height="16" rx="4" fill="#4A3226"/>';
+    } else if(state.mold === 'Pilar recto'){
+      svgInner = '<rect x="52" y="46" width="36" height="94" rx="3" fill="'+state.color+'"/>';
+    } else {
+      svgInner = '<path d="M70 70 C48 40, 14 54, 20 84 C26 112, 70 138, 70 138 C70 138, 114 112, 120 84 C126 54, 92 40, 70 70 Z" fill="'+state.color+'"/>';
+    }
+    shape.innerHTML = svgInner;
+  }
+
+  function updatePrice(){
+    const total = (state.base * state.mult) + state.extra;
+    document.getElementById('priceOut').textContent = fmt(total);
+    document.getElementById('summaryLine').innerHTML =
+      state.mold + ' · <b>' + state.colorName + '</b> · <b>' + state.scent + '</b> · ' + state.sizeLabel;
+    const msg = encodeURIComponent('Hola, quiero pedir una vela: ' + state.mold + ', color ' + state.colorName + ', aroma ' + state.scent + ', tamaño ' + state.sizeLabel + '. Precio aprox: ' + fmt(total));
+    document.getElementById('waBtn').href = 'https://wa.me/573000000000?text=' + msg;
+  }
+
+  document.querySelectorAll('.mold-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.mold-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      state.mold = card.querySelector('.name').textContent;
+      state.base = parseInt(card.dataset.base, 10);
+      updatePreview(); updatePrice();
+    });
+  });
+
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+      sw.classList.add('selected');
+      state.color = sw.dataset.color;
+      state.colorName = sw.dataset.name;
+      updatePreview(); updatePrice();
+    });
+  });
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      state.scent = chip.dataset.scent;
+      state.extra = parseInt(chip.dataset.extra, 10);
+      updatePrice();
+    });
+  });
+
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.mult = parseFloat(btn.dataset.mult);
+      state.sizeLabel = btn.dataset.label;
+      updatePrice();
+    });
+  });
+
+  updatePreview();
+  updatePrice();
+</script>
+
+</body>
+</html>
